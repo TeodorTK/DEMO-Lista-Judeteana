@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ro" data-tema="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c1a" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Portal Județean de Contacte</title>
+<meta name="description" content="Registru interactiv de contacte, organizat pe județele României.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232948c4'/%3E%3Cpath d='M16 7c-3.9 0-7 3-7 6.8 0 5 7 11.2 7 11.2s7-6.2 7-11.2C23 10 19.9 7 16 7zm0 9.3a2.5 2.5 0 110-5 2.5 2.5 0 010 5z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="fundal" aria-hidden="true"><span class="glow glow-a"></span><span class="glow glow-b"></span><span class="glow glow-c"></span></div>
+
+<header class="bara-sus">
+  <a class="marca" href="#/" aria-label="Acasă — Portal Județean de Contacte">
+    <span class="marca-emblema" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2.5c-3.6 0-6.5 2.8-6.5 6.3 0 4.7 6.5 12.7 6.5 12.7s6.5-8 6.5-12.7c0-3.5-2.9-6.3-6.5-6.3Z"/><circle cx="12" cy="9" r="2.4" class="pin-interior"/></svg>
+    </span>
+    <span class="marca-text">
+      <strong>Portal Județean</strong>
+      <small>de Contacte</small>
+    </span>
+  </a>
+
+  <nav class="bara-actiuni">
+    <button class="btn-pictograma" id="btn-tema" type="button" title="Comută tema" aria-label="Comută tema">
+      <svg class="ic-soare" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M22 12h-2.6M4.6 12H2M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9M18.7 18.7l-1.9-1.9M7.2 7.2 5.3 5.3"/></svg>
+      <svg class="ic-luna" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2Z"/></svg>
+    </button>
+    <button class="btn-pictograma" id="btn-date" type="button" title="Gestionare date" aria-label="Gestionare date">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3.2"/><path d="M4.5 6v6c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2V6M4.5 12v6c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2v-6"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="continut">
+
+  <!-- ══════════════ PAGINA 1 · HARTA ══════════════ -->
+  <section class="pagina" id="pagina-harta" data-activa="true">
+
+    <div class="erou">
+      <span class="fanion">
+        <i class="dungi" aria-hidden="true"></i>
+        Registru național interactiv
+      </span>
+      <h1>Portal Județean<br><em>de Contacte</em></h1>
+      <p class="erou-descriere">
+        Selectează un județ de pe hartă pentru a vizualiza, adăuga și administra
+        persoanele de contact înregistrate în teritoriu.
+      </p>
+
+      <div class="statistici" id="statistici">
+        <div class="stat"><b id="stat-judete">42</b><span>Județe</span></div>
+        <div class="stat-separator" aria-hidden="true"></div>
+        <div class="stat"><b id="stat-contacte">0</b><span>Contacte</span></div>
+        <div class="stat-separator" aria-hidden="true"></div>
+        <div class="stat"><b id="stat-acoperire">0</b><span>Județe active</span></div>
+      </div>
+    </div>
+
+    <div class="panou-harta">
+      <div class="cautare-judet">
+        <div class="camp-cautare" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-owns="lista-sugestii">
+          <svg class="ic-lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input type="search" id="cauta-judet" placeholder="Caută rapid un județ — ex. Cluj, Iași, Timiș"
+                 autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-autocomplete="list" aria-controls="lista-sugestii" aria-label="Caută un județ">
+          <kbd>/</kbd>
+        </div>
+        <ul class="sugestii" id="lista-sugestii" role="listbox" aria-label="Rezultate județe" hidden></ul>
+
+        <div class="selector-nativ">
+          <label for="select-judet">Sau alege din listă</label>
+          <div class="invelis-select">
+            <select id="select-judet" aria-label="Alege un județ din listă">
+              <option value="">Alege un județ…</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="rama-harta">
+        <div class="harta-invelis" id="harta-invelis">
+          <svg id="harta" viewBox="0 0 1000 620" role="group" aria-label="Harta interactivă a județelor României" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="indiciu-harta" aria-hidden="true">Apasă pe un județ</div>
+
+          <div class="unelte-harta" role="group" aria-label="Mărire hartă">
+            <button type="button" id="zoom-plus" aria-label="Mărește harta" title="Mărește">
+              <svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></svg>
+            </button>
+            <button type="button" id="zoom-minus" aria-label="Micșorează harta" title="Micșorează">
+              <svg viewBox="0 0 24 24"><path d="M5.5 12h13"/></svg>
+            </button>
+            <button type="button" id="zoom-reset" aria-label="Readu harta la dimensiunea inițială" title="Resetează">
+              <svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 1 2.6 6.1M3.5 19v-5h5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tooltip-harta" id="tooltip" role="tooltip" aria-hidden="true">
+          <span class="tt-nume"></span>
+          <span class="tt-detaliu"></span>
+        </div>
+      </div>
+
+      <div class="legenda">
+        <span class="leg"><i class="pastila pastila-gol"></i> Fără contacte</span>
+        <span class="leg"><i class="pastila pastila-putin"></i> 1–3 contacte</span>
+        <span class="leg"><i class="pastila pastila-mult"></i> 4+ contacte</span>
+        <span class="leg leg-nota">Sursă geometrie: Eurostat GISCO (NUTS 3)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ PAGINA 2 · JUDEȚ ══════════════ -->
+  <section class="pagina" id="pagina-judet">
+
+    <div class="zona-lipicioasa">
+    <div class="antet-judet">
+      <button class="btn btn-inapoi" id="btn-inapoi" type="button" aria-label="Înapoi la hartă">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span><span class="doar-lat">Înapoi la </span>Hartă</span>
+      </button>
+
+      <div class="titlu-judet">
+        <div class="stema-judet" id="stema-judet" aria-hidden="true"></div>
+        <div>
+          <h2 id="nume-judet">Județul —</h2>
+          <p class="sub-judet">
+            <span id="resedinta-judet">—</span>
+            <span class="punct" aria-hidden="true">•</span>
+            <span id="regiune-judet">—</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="insigna-numar" id="insigna-numar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 20v-1.8a3.6 3.6 0 0 0-3.6-3.6H6.6A3.6 3.6 0 0 0 3 18.2V20"/><circle cx="9.75" cy="7.4" r="3.6"/><path d="M21 20v-1.8a3.6 3.6 0 0 0-2.7-3.5M15.3 4a3.6 3.6 0 0 1 0 6.9"/></svg>
+        <b id="numar-contacte">0</b>
+        <span id="eticheta-contacte">contacte</span>
+      </div>
+    </div>
+
+    <div class="file" role="tablist" aria-label="Secțiuni județ">
+      <button class="fila" id="fila-lista" role="tab" aria-selected="true" aria-controls="tab-lista" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        Listă Persoane
+      </button>
+      <button class="fila" id="fila-adauga" role="tab" aria-selected="false" aria-controls="tab-adauga" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.8a3.6 3.6 0 0 0-3.6-3.6H6.6A3.6 3.6 0 0 0 3 18.2V20"/><circle cx="9.6" cy="7.4" r="3.6"/><path d="M19 7.5v5M21.5 10h-5"/></svg>
+        Adaugă Persoană
+      </button>
+      <span class="fila-indicator" id="fila-indicator" aria-hidden="true"></span>
+    </div>
+    </div><!-- /.zona-lipicioasa -->
+
+    <!-- TAB A · LISTĂ -->
+    <div class="tab-continut" id="tab-lista" role="tabpanel" aria-labelledby="fila-lista">
+      <div class="unelte-lista">
+        <div class="camp-cautare camp-cautare-mic">
+          <svg class="ic-lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input type="search" id="filtru-persoane" placeholder="Caută după nume, email sau telefon…" autocomplete="off"
+                 autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Filtrează persoanele">
+          <button class="sterge-filtru" id="sterge-filtru" type="button" aria-label="Golește căutarea" hidden>
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="unelte-drept">
+          <div class="comutator-vizualizare" role="group" aria-label="Mod de afișare">
+            <button type="button" id="vz-carduri" class="activ" title="Vizualizare carduri" aria-label="Vizualizare carduri">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+            </button>
+            <button type="button" id="vz-tabel" title="Vizualizare tabel" aria-label="Vizualizare tabel">
+              <svg viewBox="0 0 24 24"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"/></svg>
+            </button>
+          </div>
+          <button class="btn btn-principal btn-mic" id="btn-adauga-rapid" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+            Persoană nouă
+          </button>
+        </div>
+      </div>
+
+      <div id="grila-persoane" class="grila-persoane"></div>
+
+      <div class="stare-goala" id="stare-goala" hidden>
+        <div class="stare-goala-ilustratie" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="46" class="cerc-fundal"/>
+            <path d="M60 44a11 11 0 1 0 0-22 11 11 0 0 0 0 22Z" class="silueta"/>
+            <path d="M38 82a22 22 0 0 1 44 0" class="silueta"/>
+            <path d="M86 34l4 4M90 34l-4 4" class="scanteie"/>
+          </svg>
+        </div>
+        <h3 id="gol-titlu">Niciun contact înregistrat</h3>
+        <p id="gol-text">Acest județ nu are încă persoane în registru. Adaugă prima persoană pentru a începe.</p>
+        <button class="btn btn-principal" id="btn-gol-adauga" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+          Adaugă prima persoană
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB B · ADAUGĂ -->
+    <div class="tab-continut" id="tab-adauga" role="tabpanel" aria-labelledby="fila-adauga" hidden>
+      <form class="formular" id="formular" novalidate>
+        <div class="formular-antet">
+          <h3 id="formular-titlu">Adaugă o persoană nouă</h3>
+          <p id="formular-subtitlu">Completează datele de contact. Câmpurile marcate cu <span class="obligatoriu">*</span> sunt obligatorii.</p>
+        </div>
+
+        <div class="formular-corp">
+          <div class="coloana-poza">
+            <div class="previzualizare-poza" id="previzualizare-poza" role="img" aria-label="Previzualizare poză de profil"></div>
+            <div class="actiuni-poza">
+              <label class="btn btn-secundar btn-mic" for="fisier-poza">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M16.5 8.5 12 4 7.5 8.5M12 4v12"/></svg>
+                Încarcă imagine
+              </label>
+              <input type="file" id="fisier-poza" accept="image/*" hidden>
+              <button type="button" class="btn btn-fantoma btn-mic" id="sterge-poza" hidden>Elimină poza</button>
+            </div>
+            <p class="ajutor-poza">JPG sau PNG, max. 2 MB. Dacă lipsește, se afișează inițialele.</p>
+          </div>
+
+          <div class="coloana-campuri">
+            <div class="rand-campuri">
+              <div class="camp">
+                <label for="in-nume">Nume <span class="obligatoriu">*</span></label>
+                <input type="text" id="in-nume" name="nume" placeholder="ex. Popescu" autocomplete="family-name"
+                       autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next">
+                <small class="eroare" data-pentru="nume"></small>
+              </div>
+              <div class="camp">
+                <label for="in-prenume">Prenume <span class="obligatoriu">*</span></label>
+                <input type="text" id="in-prenume" name="prenume" placeholder="ex. Andrei" autocomplete="given-name"
+                       autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next">
+                <small class="eroare" data-pentru="prenume"></small>
+              </div>
+            </div>
+
+            <div class="rand-campuri">
+              <div class="camp">
+                <label for="in-telefon">Număr de telefon <span class="obligatoriu">*</span></label>
+                <input type="tel" id="in-telefon" name="telefon" placeholder="07XX XXX XXX" inputmode="tel" autocomplete="tel"
+                       autocorrect="off" enterkeyhint="next">
+                <small class="eroare" data-pentru="telefon"></small>
+              </div>
+              <div class="camp">
+                <label for="in-email">Email <span class="obligatoriu">*</span></label>
+                <input type="email" id="in-email" name="email" placeholder="nume@exemplu.ro" autocomplete="email"
+                       inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
+                <small class="eroare" data-pentru="email"></small>
+              </div>
+            </div>
+
+            <div class="camp">
+              <label for="in-poza-url">Poză de profil <span class="optional">(link imagine)</span></label>
+              <input type="url" id="in-poza-url" name="pozaUrl" placeholder="https://… sau folosește butonul de încărcare"
+                     inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
+              <small class="eroare" data-pentru="pozaUrl"></small>
+            </div>
+
+            <div class="camp">
+              <label for="in-note">Note <span class="optional">(opțional)</span></label>
+              <textarea id="in-note" name="note" rows="3" placeholder="ex. Responsabil relații cu publicul, disponibil L–V, 09:00–17:00"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="formular-subsol">
+          <button type="button" class="btn btn-fantoma" id="btn-anuleaza-form">Anulează</button>
+          <button type="submit" class="btn btn-principal" id="btn-salveaza">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h7"/></svg>
+            <span id="text-salveaza">Salvează Persoana</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════════ SERTAR DETALII ══════════════ -->
+<div class="voal" id="voal" hidden></div>
+
+<aside class="sertar" id="sertar" role="dialog" aria-modal="true" aria-labelledby="sertar-nume" hidden>
+  <div class="sertar-maner" id="sertar-maner" aria-hidden="true"><span></span></div>
+  <button class="sertar-inchide" id="sertar-inchide" type="button" aria-label="Închide">
+    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+
+  <div class="sertar-erou">
+    <div class="sertar-avatar" id="sertar-avatar"></div>
+    <h3 id="sertar-nume">—</h3>
+    <p class="sertar-rol" id="sertar-judet">—</p>
+  </div>
+
+  <div class="sertar-corp">
+    <div class="detaliu"><span class="detaliu-eticheta">Nume</span><span class="detaliu-valoare" id="d-nume">—</span></div>
+    <div class="detaliu"><span class="detaliu-eticheta">Prenume</span><span class="detaliu-valoare" id="d-prenume">—</span></div>
+    <div class="detaliu">
+      <span class="detaliu-eticheta">Telefon</span>
+      <span class="detaliu-valoare detaliu-actiune">
+        <span id="d-telefon">—</span>
+        <button class="mini-btn" id="d-copiaza-tel" type="button" title="Copiază numărul">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg>
+        </button>
+      </span>
+    </div>
+    <div class="detaliu">
+      <span class="detaliu-eticheta">Email</span>
+      <span class="detaliu-valoare detaliu-actiune">
+        <a id="d-email" href="#">—</a>
+        <button class="mini-btn" id="d-copiaza-mail" type="button" title="Copiază adresa">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg>
+        </button>
+      </span>
+    </div>
+    <div class="detaliu"><span class="detaliu-eticheta">Județ</span><span class="detaliu-valoare" id="d-judet">—</span></div>
+    <div class="detaliu"><span class="detaliu-eticheta">Dată adăugare</span><span class="detaliu-valoare" id="d-data">—</span></div>
+    <div class="detaliu detaliu-note"><span class="detaliu-eticheta">Note</span><span class="detaliu-valoare" id="d-note">—</span></div>
+  </div>
+
+  <div class="sertar-subsol">
+    <button class="btn btn-secundar" id="d-editeaza" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5 3 20l1.5-4.5Z"/></svg>
+      Editează
+    </button>
+    <button class="btn btn-pericol" id="d-sterge" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6m2.5 0v13.5a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5V6"/></svg>
+      Șterge
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════ MODAL CONFIRMARE ══════════════ -->
+<div class="modal" id="modal-confirmare" role="dialog" aria-modal="true" aria-labelledby="confirm-titlu" hidden>
+  <div class="modal-cutie">
+    <div class="modal-pictograma modal-pictograma-pericol" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 8.5v5M12 16.8h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20.2h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    </div>
+    <h3 id="confirm-titlu">Ștergi această persoană?</h3>
+    <p id="confirm-text">Acțiunea nu poate fi anulată.</p>
+    <div class="modal-actiuni">
+      <button class="btn btn-fantoma" id="confirm-nu" type="button">Renunță</button>
+      <button class="btn btn-pericol" id="confirm-da" type="button">Da, șterge</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL DATE ══════════════ -->
+<div class="modal" id="modal-date" role="dialog" aria-modal="true" aria-labelledby="date-titlu" hidden>
+  <div class="modal-cutie modal-cutie-lat">
+    <div class="modal-pictograma" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3.2"/><path d="M4.5 6v6c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2V6M4.5 12v6c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2v-6"/></svg>
+    </div>
+    <h3 id="date-titlu">Gestionare date</h3>
+    <p>Datele sunt salvate local în browser (<code>localStorage</code>), separat pentru fiecare județ. Nimic nu părăsește acest dispozitiv.</p>
+
+    <div class="date-rezumat" id="date-rezumat"></div>
+
+    <div class="date-optiuni">
+      <button class="btn btn-secundar" id="btn-export" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M7.5 10.5 12 15l4.5-4.5M12 15V3"/></svg>
+        Exportă datele
+      </button>
+      <label class="btn btn-secundar" for="fisier-import">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3M16.5 7.5 12 3 7.5 7.5M12 3v12"/></svg>
+        Importă din fișier
+      </label>
+      <input type="file" id="fisier-import" accept="application/json,.json" hidden>
+      <button class="btn btn-pericol-slab" id="btn-reset" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 1 2.6 6.1M3.5 19v-5h5"/></svg>
+        Resetează datele demo
+      </button>
+    </div>
+
+    <div class="modal-actiuni">
+      <button class="btn btn-fantoma" id="date-inchide" type="button">Închide</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ INSIGNĂ SELECȚIE (MOBIL) ══════════════ -->
+<div class="insigna-selectie" id="insigna-selectie" role="status" aria-live="polite" hidden>
+  <button class="insigna-inchide" id="insigna-inchide" type="button" aria-label="Renunță la selecție">
+    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <span class="insigna-stema" id="insigna-stema" aria-hidden="true">—</span>
+  <span class="insigna-text">
+    <b id="insigna-nume">—</b>
+    <small id="insigna-detaliu">—</small>
+  </span>
+  <button class="btn btn-principal btn-mic" id="insigna-deschide" type="button">
+    Deschide
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+</div>
+
+<div class="stiva-notificari" id="notificari" role="status" aria-live="polite"></div>
+
+<script src="assets/judete.js"></script>
+<script src="assets/date-demo.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
